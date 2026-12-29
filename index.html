@@ -71,7 +71,6 @@ h1,h2,h3,p,ol,ul,dl,dd{margin:0}
 .brand .iconbtn{color:var(--band-mute)}
 .brand .iconbtn:last-of-type{margin-right:-10px}
 .brand .iconbtn+.iconbtn{margin-left:-8px}
-@media (max-width:959px){#install{display:none}}
 .swatches{display:grid;gap:10px;margin-top:18px}
 .sw{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;background:none;text-align:left}
 .sw[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -375,7 +374,7 @@ dialog::backdrop{background:rgba(6,12,10,.62)}
     <header class="brand">
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="var(--band-ink)"><rect x="4" y="5" width="24" height="6.4" rx="2" fill="var(--accent)"/><rect x="4" y="13" width="24" height="6.4" rx="2"/><rect x="4" y="21" width="15" height="6.4" rx="2" opacity=".5"/></g></svg>
       <h1>Gudang Data</h1>
-      <button class="iconbtn" id="install" type="button" title="Pasang di komputer" aria-label="Pasang di komputer" hidden></button>
+      <button class="iconbtn" id="install" type="button" title="Pasang sebagai aplikasi" aria-label="Pasang sebagai aplikasi" hidden></button>
       <button class="iconbtn" id="tint" type="button" aria-label="Pilih warna"></button>
       <button class="iconbtn" id="manage" type="button" aria-label="Kelola akun"></button>
     </header>
@@ -1583,10 +1582,10 @@ addEventListener("drop",e=>{
 });
 
 /* ---------- mulai ---------- */
-$("manage").append(icon("settings-2",22));$("tint").append(icon("palette",22));$("install").append(icon("monitor-down",22));
+$("manage").append(icon("settings-2",22));$("tint").append(icon("palette",22));$("install").append(icon(matchMedia("(pointer:coarse)").matches?"download":"monitor-down",22));
 let installer=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e;$("install").hidden=false});
-addEventListener("appinstalled",()=>{installer=null;$("install").hidden=true;toast("Gudang Data sudah terpasang di komputer ini.")});
+addEventListener("appinstalled",()=>{installer=null;$("install").hidden=true;toast("Gudang Data sudah terpasang di perangkat ini.")});
 $("install").onclick=async()=>{const e=installer;if(!e)return;installer=null;$("install").hidden=true;e.prompt();await e.userChoice};
 $("tint").onclick=pickTheme;$("mkdir").append(icon("folder-plus",22),h("span",{},"Folder baru"));$("mkdir").onclick=askFolder;$("upload").append(icon("upload",22),"Upload file");$("searchbox").prepend(icon("search"));$("sortbox").prepend(icon("arrow-down-wide-narrow",18));
 $("chips").append(...TYPES.map(([v,t])=>h("button",{type:"button",value:v,onclick:()=>{S.type=v;reload()}},t)));
