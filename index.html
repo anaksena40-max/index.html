@@ -162,6 +162,7 @@ h1,h2,h3,p,ol,ul,dl,dd{margin:0}
 .selbar .do{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1 0 100%;padding-right:6px}
 .selbar .btn{padding:0 8px;border-color:var(--card-line);background:var(--card);color:var(--band-ink)}
 .selbar .btn.main{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+@media (max-width:384px){.selbar .btn svg{display:none}}
 .names{list-style:none;margin:10px 0 0;padding:0;color:var(--mute)}
 .names li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ghost.stack{box-shadow:5px 5px 0 -1px var(--page),5px 5px 0 0 var(--accent),0 22px 38px -10px rgba(10,18,16,.6)}
