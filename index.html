@@ -136,7 +136,37 @@ h1,h2,h3,p,ol,ul,dl,dd{margin:0}
 .crumbs button{padding:8px 0;border:0;background:none;color:var(--link);font-weight:600}
 .crumbs button:disabled{color:var(--ink);cursor:default}
 .cols{display:none}
-.day{margin:22px 0 0 2px;font:700 17px/1.3 var(--display)}
+.dayrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0 2px;min-height:40px}
+.dayrow.bare{margin-top:6px}
+.dayrow .textbtn{padding:8px 2px}
+.list{overflow:hidden}
+.list li{position:relative}
+.mark{position:absolute;left:0;top:50%;z-index:1;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:11px;background:none;pointer-events:none}
+.mark,.allmark{display:grid;place-items:center}
+.mark i,.allmark i{display:grid;place-items:center;width:25px;height:25px;border:2px solid var(--mute);border-radius:8px;background:var(--page);color:transparent;font-style:normal}
+.mark i{opacity:0}
+.picking .mark{background:var(--tile);pointer-events:auto}
+.picking .mark i{opacity:1}
+[aria-checked="true"] i{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.allmark{width:44px;height:36px;padding:0;border:0;background:none}
+.allmark[aria-checked="mixed"] i{border-color:var(--accent);box-shadow:inset 0 0 0 5px var(--page);background:var(--accent)}
+.list li.sel{margin:0 -14px;padding:0 14px;background:color-mix(in srgb,var(--accent) 17%,var(--page))}
+.list li.sel .mark{left:14px;background:none}
+.list li.sel .kind{background:none}
+.list li.sel .kind svg{opacity:0}
+.selbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 10px 12px 16px;border-radius:20px;background:var(--band);color:var(--band-ink);box-shadow:0 18px 40px -14px rgba(10,18,16,.75)}
+.selbar .sum{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.selbar .sum span{color:var(--band-mute)}
+.selbar .textbtn{color:var(--accent)}
+.selbar .iconbtn{color:var(--band-mute)}
+.selbar .do{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1 0 100%;padding-right:6px}
+.selbar .btn{padding:0 8px;border-color:var(--card-line);background:var(--card);color:var(--band-ink)}
+.selbar .btn.main{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.names{list-style:none;margin:10px 0 0;padding:0;color:var(--mute)}
+.names li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghost.stack{box-shadow:5px 5px 0 -1px var(--page),5px 5px 0 0 var(--accent),0 22px 38px -10px rgba(10,18,16,.6)}
+.num{display:grid;place-items:center;flex:none;min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:var(--accent);color:var(--on-accent);font:700 15px/1 var(--display)}
+.day{margin:0;font:700 17px/1.3 var(--display)}
 .list,.panel{list-style:none;margin:8px 0 0;padding:0 14px;border-radius:16px;background:var(--page)}
 .row{display:flex;align-items:center;gap:13px;width:100%;min-height:68px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
 .list li:last-child .row{border-bottom:0}
@@ -226,7 +256,7 @@ dialog::backdrop{background:rgba(6,12,10,.62)}
 .lifted{opacity:.35}
 .dragging{-webkit-user-select:none;user-select:none}
 .dragging *{cursor:grabbing!important}
-@media (max-width:959px){.dragging #upload{visibility:hidden}}
+@media (max-width:959px){.dragging #upload,.picking #upload{visibility:hidden}.dragging .selbar{visibility:hidden}.picking .jobs{bottom:calc(142px + env(safe-area-inset-bottom))}.picking .toast{bottom:calc(146px + env(safe-area-inset-bottom))}}
 .can{outline:1.5px dashed var(--accent);outline-offset:-3px;border-radius:12px}
 .over,.acct.over{background:var(--accent);color:var(--on-accent)}
 .over .nm,.over .row:hover .nm,.over .mt,.over .left,.over .sz,.over .dt,.over .own{color:inherit}
@@ -262,11 +292,23 @@ dialog::backdrop{background:rgba(6,12,10,.62)}
   .chips{margin-inline:0;padding:0}
   .cols,.row{display:grid;grid-template-columns:44px minmax(0,1fr) 210px 86px 116px;gap:16px}
   .cols{margin-top:20px;padding:0 14px;color:var(--mute);font-size:15px}
-  .cols span:first-child{grid-column:1/3}
-  .cols span:nth-child(3),.sz{text-align:right}
+  .cols{align-items:center}
+  .cols .r,.sz{text-align:right}
+  .pickbtn,.dayrow.bare{display:none}
+  .selbar{left:calc(336px + (100vw - 336px)/2);right:auto;width:max-content;white-space:nowrap;bottom:24px;transform:translateX(-50%);flex-wrap:nowrap;gap:14px;padding:10px 10px 10px 22px}
+  .selbar .sum{flex:none}
+  .selbar .do{display:flex;flex:none;padding:0;order:1}
+  .selbar .btn{padding:0 16px}
+  .selbar .iconbtn{order:2}
+  .picking .toast{bottom:104px}
+  .picking .jobs{bottom:104px}
   .row{min-height:60px;padding:7px 0}
   .row:hover .nm{color:var(--link)}
   .grab .row{cursor:grab}
+  .mark{pointer-events:auto}
+  .grab:hover .mark,.mark:focus-visible{background:var(--tile)}
+  .grab:hover .mark i,.mark:focus-visible i{opacity:1}
+  .sel.grab:hover .mark{background:none}
   .mt{display:none}
   .own .em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sz,.dt{display:block}
@@ -277,6 +319,9 @@ dialog::backdrop{background:rgba(6,12,10,.62)}
 @media (min-width:960px) and (max-width:1239px){
   .cols,.row{grid-template-columns:44px minmax(0,1fr) 62px 84px 110px}
   .own .em{display:none}
+  .selbar{left:auto;right:20px;transform:none;gap:10px;padding-left:18px}
+  .selbar .sum span{display:none}
+  .selbar .btn{padding:0 12px}
 }
 @media (min-width:640px){dialog{margin:auto;border-radius:20px}}
 @media (prefers-reduced-motion:no-preference){
@@ -285,6 +330,8 @@ dialog::backdrop{background:rgba(6,12,10,.62)}
   .btn,.newdir,.acct,.chips button,.kind{transition:transform .16s ease,background-color .2s ease,color .2s ease}
   .btn:active,.newdir:active,.acct:active,.chips button:active,.row:active .kind{transform:scale(.95)}
   dialog[open]{animation:up .26s cubic-bezier(.2,.8,.3,1)}
+  .selbar{animation:rise .22s cubic-bezier(.2,.8,.3,1)}
+  @keyframes rise{from{opacity:0;margin-bottom:-22px}}
   .tray{animation:up .22s cubic-bezier(.2,.8,.3,1)}
   .can{transition:background-color .15s ease}
   .new .kind{animation:glow 1s ease-out 2}
@@ -333,6 +380,7 @@ dialog::backdrop{background:rgba(6,12,10,.62)}
 <section class="jobs" id="jobs" aria-label="Proses upload" hidden></section>
 <dialog id="dlg"><div class="sheet" id="sheet"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="selbar" id="selbar" role="toolbar" aria-label="File yang dipilih" hidden></div>
 <div class="veil" id="veil" hidden><p>Lepas untuk upload</p></div>
 
 <script>
@@ -415,7 +463,7 @@ const S={
   clientId:store.get("clientId")||"",
   accounts:[],only:null,tab:"all",q:"",type:"",sort:"new",
   path:[{name:"Semua folder",ids:{}}],made:new Map(),
-  tip:!!store.get("tip"),feed:{},items:[],shown:0,loading:false,problems:[],gen:0,jobs:[],
+  tip:!!store.get("tip2"),sel:new Map(),mode:false,anchor:null,rows:new Map(),order:[],where:"",feed:{},items:[],shown:0,loading:false,problems:[],gen:0,jobs:[],
 };
 const live=()=>!!S.clientId;
 const acc=id=>S.accounts.find(a=>a.id===id);
@@ -679,11 +727,13 @@ async function pull(a,g){
 }
 async function reload(){
   const g=++S.gen,list=usable(),here=S.path[S.path.length-1];
+  const where=JSON.stringify([S.tab,S.q,S.type,S.only,S.tab==="folder"?S.path.map(p=>p.name):0]);if(where!==S.where){S.where=where;S.sel.clear();S.mode=false;S.anchor=null}
   S.items=[];S.problems=[];S.loading=true;S.shown=40;S.feed={};
   for(const a of list)S.feed[a.id]={page:null,done:false,last:null,parents:S.path.length===1?["root"]:[...(here.ids[a.id]||[])]};
   renderFiles();
   await Promise.all(list.map(a=>pull(a,g).catch(e=>{if(g===S.gen){S.feed[a.id].done=true;S.problems.push(e.message)}})));
   if(g!==S.gen)return;
+  const now=new Set(S.items.map(f=>f.id));for(const id of[...S.sel.keys()])if(!now.has(id))S.sel.delete(id);
   S.loading=false;renderFiles();
 }
 const pending=()=>usable().filter(a=>S.feed[a.id]&&!S.feed[a.id].done);
@@ -831,9 +881,11 @@ function line(f,title,meta,who,go){
     h("span",{class:"own",title:who.map(a=>a.email).join(", ")},who.map(avatar),h("span",{class:"em"},who.length>1?who.length+" akun":who[0].email)),
     h("span",{class:"sz"},bytes(f)?size(bytes(f)):""),h("span",{class:"dt"},f.modifiedTime&&f.mimeType!==FOLDER?when(f.modifiedTime):"")));
 }
-const rowFile=f=>{const li=line(f,f.name,[kindLabel(f),bytes(f)?size(bytes(f)):null,when(f.modifiedTime)],[acc(f.acc)],()=>openFile(f));li.classList.add("grab");li.addEventListener("pointerdown",e=>press(e,li,f));return li};
+const rowFile=f=>{const li=line(f,f.name,[kindLabel(f),bytes(f)?size(bytes(f)):null,when(f.modifiedTime)],[acc(f.acc)],e=>picking()||e.ctrlKey||e.metaKey||e.shiftKey?mark(f,e):openFile(f));li.classList.add("grab");li.addEventListener("pointerdown",e=>press(e,li,f));
+  li.prepend(h("button",{class:"mark",type:"button",role:"checkbox","aria-checked":"false","aria-label":"Pilih "+f.name,onclick:e=>mark(f,e)},h("i",{},icon("check",16))));
+  S.rows.set(f.id,li);S.order.push(f);return li};
 const justMade=ids=>Object.values(ids).flat().some(i=>Date.now()-(S.made.get(i)||0)<6e4);
-const rowFolder=(name,ids,go)=>{const who=Object.keys(ids).map(acc),fresh=justMade(ids),li=line({name,mimeType:FOLDER},name,[fresh?"Baru dibuat":who.length>1?"Gabungan dari "+who.length+" akun":"Folder"],who,go);if(fresh)li.classList.add("new");return target(li,{ids,name})};
+const rowFolder=(name,ids,go)=>{const who=Object.keys(ids).map(acc),fresh=justMade(ids),li=line({name,mimeType:FOLDER},name,[fresh?"Baru dibuat":who.length>1?"Gabungan dari "+who.length+" akun":"Folder"],who,()=>picking()?toast("Folder belum bisa ikut dipilih. Batalkan pilihan dulu untuk membuka folder ini."):go());if(fresh)li.classList.add("new");return target(li,{ids,name})};
 function dayOf(t){
   const d=new Date(t),z=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()),n=Math.round((z(new Date())-z(d))/864e5);
   return n<=0?"Hari ini":n===1?"Kemarin":n<=7?"7 hari terakhir":n<=30?"30 hari terakhir":"Lebih lama";
@@ -846,7 +898,7 @@ function renderFiles(){
   $("tab-all").setAttribute("aria-selected",String(!inFolder));$("tab-folder").setAttribute("aria-selected",String(inFolder));
   $("chips").hidden=$("sortbox").hidden=inFolder;$("mkdir").classList.toggle("wide",inFolder);
   for(const c of $("chips").children)c.setAttribute("aria-pressed",String(c.value===S.type));
-  B.replaceChildren();
+  B.replaceChildren();S.rows.clear();S.order=[];
   if(inFolder)B.append(h("nav",{class:"crumbs","aria-label":"Letak folder"},S.path.flatMap((p,i)=>{const b=h("button",{type:"button",disabled:i===S.path.length-1,onclick:()=>{S.path.length=i+1;reload()}},p.name);return[i?icon("chevron-right",16):null,i<S.path.length-1?target(b,{path:S.path.slice(0,i+1)}):b]})));
   for(const m of new Set(S.problems))B.append(h("p",{class:"alert"},icon("info",22),m));
   if(!usable().length){if(S.accounts.length)B.append(blank("refresh-cw","File belum bisa ditampilkan","Tekan Sambungkan lagi di kartu akun."));return}
@@ -870,14 +922,17 @@ function renderFiles(){
   if(groups.length){
     B.classList.toggle("enter",entered!==S.gen);entered=S.gen;let i=0;
     for(const g of groups)for(const li of g.r)li.style.setProperty("--i",Math.min(i++,12));
-    if(!S.tip&&S.items.some(f=>f.mimeType!==FOLDER))B.append(h("div",{class:"tip"},icon("folder-input"),h("span",{},matchMedia("(pointer:coarse)").matches?"Tekan lama sebuah file, lalu geser ke folder atau akun untuk memindahkannya.":"Geser file ke folder atau kartu akun untuk memindahkannya."),h("button",{class:"textbtn",type:"button",onclick:()=>{S.tip=true;store.set("tip",true);renderFiles()}},"Mengerti")));
-    B.append(h("div",{class:"cols","aria-hidden":"true"},h("span",{},"Nama"),h("span",{},"Akun"),h("span",{},"Ukuran"),h("span",{},"Diubah")));
-    for(const g of groups){if(g.t)B.append(h("h3",{class:"day"},g.t));B.append(h("ul",{class:"list"},g.r))}
+    if(!S.tip&&S.items.some(f=>f.mimeType!==FOLDER))B.append(h("div",{class:"tip"},icon("folder-input"),h("span",{},matchMedia("(pointer:coarse)").matches?"Tekan lama lalu geser file untuk memindahkannya.":"Geser file ke folder atau kartu akun untuk memindahkannya. Klik ikon file untuk memilih beberapa."),h("button",{class:"textbtn",type:"button",onclick:()=>{S.tip=true;store.set("tip2",true);renderFiles()}},"Mengerti")));
+    B.append(h("div",{class:"cols"},S.order.length?h("button",{class:"allmark",type:"button",role:"checkbox","aria-checked":"false","aria-label":"Pilih semua file yang tampil",onclick:markAll},h("i",{},icon("check",16))):h("span"),h("span",{},"Nama"),h("span",{},"Akun"),h("span",{class:"r"},"Ukuran"),h("span",{},"Diubah")));
+    groups.forEach((g,k)=>{
+      const b=!k&&S.order.length&&h("button",{class:"textbtn pickbtn",type:"button",onclick:()=>{if(picking())clearSel();else{S.mode=true;paintSel()}}},"Pilih beberapa");
+      if(g.t||b)B.append(h("div",{class:"dayrow"+(g.t?"":" bare")},g.t?h("h3",{class:"day"},g.t):h("span"),b));B.append(h("ul",{class:"list"},g.r))});
   }else if(!S.loading&&!S.problems.length)B.append(S.q
     ?blank("search","\u201c"+S.q+"\u201d tidak ditemukan","Google mencocokkan dari awal kata. Coba kata pertama dari nama filenya.")
     :blank("folder",inFolder?"Folder ini masih kosong":"Belum ada file di sini",inFolder?"Buat folder baru atau upload file untuk mengisinya.":"Tekan Upload file untuk mengisinya."));
   if(S.loading)B.append(skeleton(groups.length?2:6));
   else if(extra)B.append(h("button",{class:"btn more",type:"button",onclick:more},"Muat lagi"));
+  paintSel();
 }
 
 /* ---------- lembar dialog ---------- */
@@ -896,7 +951,7 @@ function openFile(f){
     h("div",{class:"acts"},
       link?h("a",{class:"btn main",href:link,target:"_blank",rel:"noopener"},icon("external-link"),"Buka di Google Drive"):null,
       canGet?h("button",{class:"btn",type:"button",onclick:()=>{dlg.close();download(a,f)}},icon("download"),"Unduh"):null,
-      h("div",{class:"pair"},h("button",{class:"btn",type:"button",onclick:()=>askMove(f,"move")},icon("folder-input"),"Pindahkan"),h("button",{class:"btn",type:"button",onclick:()=>askMove(f,"copy")},icon("copy"),"Salin")),
+      h("div",{class:"pair"},h("button",{class:"btn",type:"button",onclick:()=>askMove([f],"move")},icon("folder-input"),"Pindahkan"),h("button",{class:"btn",type:"button",onclick:()=>askMove([f],"copy")},icon("copy"),"Salin")),
       f.capabilities?.canTrash!==false?h("button",{class:"btn danger",type:"button",onclick:()=>askTrash(a,f)},icon("trash-2"),"Pindahkan ke Sampah"):null));
 }
 function askTrash(a,f){
@@ -1074,31 +1129,89 @@ function renderJobs(){
 }
 addEventListener("beforeunload",e=>{if(live()&&S.jobs.some(j=>j.state==="run"||j.state==="wait"))e.preventDefault()});
 
+/* ---------- pilih beberapa ---------- */
+const picking=()=>S.mode||S.sel.size>0;
+const sum=l=>l.reduce((s,f)=>s+bytes(f),0);
+function mark(f,e){
+  const ids=S.order.map(x=>x.id),i=ids.indexOf(f.id),a=ids.indexOf(S.anchor);
+  if(e?.shiftKey&&a>=0&&i>=0)for(const x of S.order.slice(Math.min(a,i),Math.max(a,i)+1))S.sel.set(x.id,x);
+  else{S.sel.has(f.id)?S.sel.delete(f.id):S.sel.set(f.id,f);S.anchor=f.id}
+  paintSel();
+}
+const allPicked=()=>S.order.length>0&&S.order.every(f=>S.sel.has(f.id));
+function markAll(){if(allPicked())S.sel.clear();else for(const f of S.order)S.sel.set(f.id,f);paintSel()}
+function clearSel(){S.sel.clear();S.mode=false;S.anchor=null;paintSel()}
+function paintSel(){
+  const on=picking(),n=S.sel.size,files=[...S.sel.values()],bar=$("selbar");
+  document.body.classList.toggle("picking",on);
+  for(const[id,li]of S.rows){const y=S.sel.has(id);li.classList.toggle("sel",y);li.querySelector(".mark").setAttribute("aria-checked",String(y))}
+  for(const b of document.querySelectorAll(".allmark"))b.setAttribute("aria-checked",allPicked()?"true":n?"mixed":"false");
+  for(const b of document.querySelectorAll(".pickbtn"))b.textContent=on?"Batal memilih":"Pilih beberapa";
+  bar.hidden=!on;if(!on)return;
+  const act=(i,t,go,cls="")=>h("button",{class:"btn "+cls,type:"button",disabled:!n,onclick:go},icon(i),t);
+  const had=bar.contains(document.activeElement)&&document.activeElement.dataset.k;
+  bar.replaceChildren(
+    h("div",{class:"sum"},h("strong",{role:"status"},n?n+" file dipilih":"Pilih file dulu"),n?h("span",{},sum(files)?size(sum(files)):""):null),
+    h("button",{class:"textbtn",type:"button","data-k":"all",onclick:markAll},allPicked()?"Kosongkan":"Pilih semua"),
+    h("button",{class:"iconbtn",type:"button","aria-label":"Batal memilih",onclick:clearSel},icon("x",20)),
+    h("div",{class:"do"},act("folder-input","Pindahkan",()=>askMove(files,"move"),"main"),act("copy","Salin",()=>askMove(files,"copy")),act("trash-2","Buang",()=>askTrashMany(files))));
+  if(had)bar.querySelector("[data-k="+had+"]")?.focus();
+}
+function askTrashMany(files){
+  if(files.length===1)return askTrash(acc(files[0].acc),files[0]);
+  const ok=files.filter(f=>f.capabilities?.canTrash!==false),from=[...new Set(ok.map(f=>acc(f.acc).email))];
+  sheet(h("h2",{},"Buang "+ok.length+" file ke Sampah?"),names(ok),
+    h("p",{class:"quiet"},"File masuk ke Sampah Google Drive "+from.join(" dan ")+", lalu dihapus permanen oleh Google setelah 30 hari. Sebelum itu masih bisa dipulihkan."+(ok.length<files.length?" "+(files.length-ok.length)+" file milik orang lain dilewati.":"")),
+    h("div",{class:"acts"},h("button",{class:"btn danger",type:"button",disabled:!ok.length,onclick:async()=>{
+      dlg.close();clearSel();toast("Membuang "+ok.length+" file\u2026");const gone=new Set(),fail=[];
+      await pool(ok,3,async f=>{try{await drive().trash(acc(f.acc),f);gone.add(f.id)}catch(e){fail.push(e.message)}});
+      S.items=S.items.filter(x=>!gone.has(x.id));renderFiles();toast((gone.size?gone.size+" file dipindahkan ke Sampah.":"")+(fail.length?" "+fail.length+" gagal: "+fail[0]:""));
+    }},icon("trash-2"),"Pindahkan ke Sampah"),cancel()));
+}
+document.addEventListener("keydown",e=>{
+  if(dlg.open||drag||e.defaultPrevented||!picking())return;
+  if(e.key==="Escape")clearSel();
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();for(const f of S.order)S.sel.set(f.id,f);paintSel()}
+});
+
 /* ---------- pindah dan salin ---------- */
 const inFolderView=()=>S.tab==="folder"&&!S.q;
 const destParent=d=>d.parent?Promise.resolve(d.parent):parentFor(d.acc,d.path);
 const placeOf=path=>path.length>1?path[path.length-1].name:"halaman utama";
-const crossNote=(f,a,move)=>"File dibagikan sebentar ke "+a.email+" supaya bisa disalin, lalu izinnya dicabut lagi."+(move?" Setelah salinannya cocok, file asli masuk ke Sampah "+acc(f.acc).email+". Ruangnya baru kosong setelah Sampah dikosongkan.":"");
-function blockOf(f,a,move){
-  if(move&&a.id!==f.acc&&f.capabilities?.canTrash===false)return"File ini milik orang lain, jadi hanya bisa disalin.";
-  if((a.id!==f.acc||!move)&&a.limit&&bytes(f)>free(a))return"Tidak muat. Sisa ruang di "+a.email+" tinggal "+size(free(a))+".";
+const pool=async(l,n,fn)=>{const q=[...l];await Promise.all(Array.from({length:Math.min(n,q.length)},async()=>{while(q.length)await fn(q.shift())}))};
+const names=l=>h("ul",{class:"names"},l.slice(0,4).map(f=>h("li",{},f.name)),l.length>4&&h("li",{},"dan "+(l.length-4)+" file lain"));
+const room=a=>Math.max(0,free(a)-S.jobs.filter(j=>j.acc===a&&(j.state==="wait"||j.state==="run")).reduce((s,j)=>s+j.file.size*(1-j.done),0));
+const crossNote=(files,to,move)=>files.length===1
+  ?"File dibagikan sebentar ke "+to+" supaya bisa disalin, lalu izinnya dicabut lagi."+(move?" Setelah salinannya cocok, file asli masuk ke Sampah "+acc(files[0].acc).email+". Ruangnya baru kosong setelah Sampah dikosongkan.":"")
+  :"File dibagikan sebentar ke akun tujuan supaya bisa disalin, lalu izinnya dicabut lagi."+(move?" Setelah salinannya cocok, file asli masuk ke Sampah akun asalnya. Ruangnya baru kosong setelah Sampah dikosongkan.":"");
+/* Alasan kenapa kumpulan file ini tidak bisa dikirim ke akun a, atau teks kosong. */
+function blockOf(files,a,move){
+  const alien=move?files.filter(f=>f.acc!==a.id&&f.capabilities?.canTrash===false).length:0,need=sum(files.filter(f=>f.acc!==a.id||!move));
+  if(alien)return(files.length===1?"File ini":alien+" file")+" milik orang lain, jadi hanya bisa disalin.";
+  if(a.limit&&need>room(a))return"Tidak muat. Butuh "+size(need)+", sisa ruang di "+a.email+" tinggal "+size(room(a))+".";
   return"";
 }
-function send(f,d,mode){
-  if(mode==="move"&&d.acc.id===f.acc)return moveHere(f,d);
-  S.jobs.push({kind:mode,f,src:acc(f.acc),acc:d.acc,dest:d,file:{name:f.name,size:bytes(f)},done:0,state:"wait",abort:new AbortController(),t0:Date.now()});
-  renderJobs();work();
+const blockPairs=(p,move)=>[...new Set(p.map(x=>x.d.acc))].map(a=>blockOf(p.filter(x=>x.d.acc===a).map(x=>x.f),a,move)).find(Boolean)||"";
+/* pairs: [{f: file, d: tujuan}] */
+function send(pairs,mode){
+  const here=x=>mode==="move"&&x.d.acc.id===x.f.acc,stay=pairs.filter(here),rest=pairs.filter(x=>!here(x));
+  clearSel();
+  if(stay.length)moveHere(stay);
+  for(const{f,d}of rest)S.jobs.push({kind:mode,f,src:acc(f.acc),acc:d.acc,dest:d,file:{name:f.name,size:bytes(f)},done:0,state:"wait",abort:new AbortController(),t0:Date.now()});
+  if(rest.length){renderJobs();work()}
 }
 /* Dalam akun yang sama: hanya ganti folder, file tidak disalin. */
-async function moveHere(f,d){
-  const a=d.acc;toast("Memindahkan "+f.name+"\u2026");
-  try{
-    const r=await drive().move(a,f,await destParent(d));
-    if(!r)return toast("File ini sudah ada di "+d.label+".");
-    if(inFolderView())reload();
-    toast("Dipindahkan ke "+d.label+".",r.from&&{label:"Urungkan",go:async()=>{
-      try{await drive().move(a,f,r.from);toast("Dikembalikan ke tempat semula.");if(inFolderView())reload()}catch(e){toast(e.message)}}});
-  }catch(e){toast(e.message)}
+async function moveHere(pairs){
+  const one=pairs.length===1,to=pairs[0].d.label,done=[],fail=[];let same=0;
+  toast("Memindahkan "+(one?pairs[0].f.name:pairs.length+" file")+"\u2026");
+  await pool(pairs,3,async({f,d})=>{try{const r=await drive().move(d.acc,f,await destParent(d));r?done.push({f,a:d.acc,from:r.from}):same++}catch(e){fail.push(e.message)}});
+  if(done.length&&inFolderView())reload();
+  if(!done.length)return toast(fail[0]||(one?"File ini":"Semua file ini")+" sudah ada di "+to+".");
+  const back=done.filter(x=>x.from);
+  toast((one?"Dipindahkan ke ":done.length+" file dipindahkan ke ")+to+"."+(same?" "+same+" file memang sudah di sana.":"")+(fail.length?" "+fail.length+" gagal: "+fail[0]:""),back.length&&{label:"Urungkan",go:async()=>{
+    const bad=[];await pool(back,3,async x=>{try{await drive().move(x.a,x.f,x.from)}catch(e){bad.push(e.message)}});
+    if(inFolderView())reload();toast(bad.length?bad.length+" file gagal dikembalikan: "+bad[0]:"Dikembalikan ke tempat semula.");
+  }});
 }
 /* Antarakun atau salin: buat salinan, cocokkan, baru buang yang asli kalau diminta pindah. */
 async function relocate(j){
@@ -1114,14 +1227,14 @@ function finished(n){
   const one=n[0],k=x=>n.filter(j=>(j.kind||"up")===x).length,warn=n.map(j=>j.warn).filter(Boolean)[0];
   let m;
   if(n.length===1&&one.kind)m="\u201c"+one.f.name+"\u201d "+(one.kind==="move"?"dipindahkan":"disalin")+" ke "+one.dest.label+(one.acc!==one.src?" di "+one.acc.email:"")+"."+(one.kind==="move"?" File asli ada di Sampah "+one.src.email+".":"");
-  else m=[[k("up"),"selesai diupload"],[k("move"),"dipindahkan"],[k("copy"),"disalin"]].filter(x=>x[0]).map(x=>x[0]+" file "+x[1]).join(", ")+".";
+  else m=[[k("up"),"selesai diupload"],[k("move"),"dipindahkan"],[k("copy"),"disalin"]].filter(x=>x[0]).map(x=>x[0]+" file "+x[1]).join(", ")+"."+(k("move")?" File asli ada di Sampah akun asalnya.":"");
   toast(m+(warn?" "+warn:""));
 }
-function askMove(f,mode){
-  const src=acc(f.acc),move=mode==="move",on=S.accounts.filter(a=>a.ok);
-  let a=src,path=[{name:"Halaman utama",id:"root"}],turn=0,busyList=false;
+function askMove(files,mode){
+  const move=mode==="move",on=S.accounts.filter(a=>a.ok),n=files.length;
+  let a=acc(files[0].acc),path=[{name:"Halaman utama",id:"root"}],turn=0,busyList=false;
   const nav=h("nav",{class:"crumbs","aria-label":"Letak folder"}),list=h("ul",{class:"pick"}),note=h("p",{class:"quiet"}),go=h("button",{class:"btn main",type:"button"},icon(move?"folder-input":"copy"),move?"Pindahkan ke sini":"Salin ke sini");
-  const state=()=>{const no=blockOf(f,a,move);go.disabled=!!no||busyList;note.className=no?"warn":"quiet";note.textContent=no||(a!==src?crossNote(f,a,move):"");note.hidden=!note.textContent};
+  const state=()=>{const no=blockOf(files,a,move);go.disabled=!!no||busyList;note.className=no?"warn":"quiet";note.textContent=no||(files.some(f=>f.acc!==a.id)?crossNote(files,a.email,move):"");note.hidden=!note.textContent};
   const load=async()=>{
     const t=++turn,here=path[path.length-1];busyList=true;state();
     nav.replaceChildren(...path.flatMap((p,i)=>[i?icon("chevron-right",16):null,h("button",{type:"button",disabled:i===path.length-1,onclick:()=>{path.length=i+1;load()}},p.name)]).filter(Boolean));
@@ -1135,15 +1248,18 @@ function askMove(f,mode){
     state();
   };
   const sel=h("select",{onchange:e=>{a=acc(e.target.value);path=[path[0]];load()}},on.map(x=>h("option",{value:x.id,selected:x===a},x.email+(x.limit?" (sisa "+size(free(x))+")":""))));
-  go.addEventListener("click",()=>{const p=path[path.length-1];dlg.close();send(f,{acc:a,parent:p.id,label:path.length>1?p.name:"halaman utama"},mode)});
-  sheet(h("h2",{},move?"Pindahkan file":"Salin file"),h("p",{class:"quiet"},f.name),h("label",{class:"field"},"Akun tujuan",sel),nav,list,note,h("div",{class:"acts"},go,cancel()));
+  go.addEventListener("click",()=>{const p=path[path.length-1],d={acc:a,parent:p.id,label:path.length>1?p.name:"halaman utama"};dlg.close();send(files.map(f=>({f,d})),mode)});
+  sheet(h("h2",{},(move?"Pindahkan ":"Salin ")+(n>1?n+" file":"file")),n>1?names(files):h("p",{class:"quiet"},files[0].name),h("label",{class:"field"},"Akun tujuan",sel),nav,list,note,h("div",{class:"acts"},go,cancel()));
   load();
 }
-function askDrop(f,d){
-  const src=acc(f.acc),b=m=>{const no=blockOf(f,d.acc,m==="move");return h("button",{class:"btn"+(m==="move"?" main":""),type:"button",disabled:!!no,onclick:()=>{dlg.close();send(f,d,m)}},icon(m==="move"?"folder-input":"copy"),m==="move"?"Pindahkan":"Salin")};
-  const no=blockOf(f,d.acc,false)||blockOf(f,d.acc,true);
-  sheet(h("div",{class:"filehead"},tile(f),h("h2",{},f.name)),h("dl",{class:"facts"},fact("Dari",src.email),fact("Ke",d.acc.email),fact("Folder",d.label)),
-    h("p",{class:no?"warn":"quiet"},no||crossNote(f,d.acc,true)),h("div",{class:"acts"},b("move"),b("copy"),cancel()));
+function askDrop(pairs,skipped){
+  const files=pairs.map(x=>x.f),n=files.length,uniq=l=>[...new Set(l)].join(", "),to=[...new Set(pairs.map(x=>x.d.acc))];
+  const b=m=>h("button",{class:"btn"+(m==="move"?" main":""),type:"button",disabled:!!blockPairs(pairs,m==="move"),onclick:()=>{dlg.close();send(pairs,m)}},icon(m==="move"?"folder-input":"copy"),m==="move"?"Pindahkan":"Salin");
+  const no=blockPairs(pairs,false)||blockPairs(pairs,true);
+  sheet(n>1?h("h2",{},n+" file"):h("div",{class:"filehead"},tile(files[0]),h("h2",{},files[0].name)),n>1&&names(files),
+    h("dl",{class:"facts"},fact("Dari",uniq(files.map(f=>acc(f.acc).email))),fact("Ke",uniq(to.map(a=>a.email))),fact("Folder",pairs[0].d.label),n>1&&sum(files)?fact("Ukuran",size(sum(files))):null),
+    skipped&&h("p",{class:"quiet"},skipped+" file dilewati karena sudah ada di akun ini."),
+    h("p",{class:no?"warn":"quiet"},no||crossNote(files,to[0].email,true)),h("div",{class:"acts"},b("move"),b("copy"),cancel()));
 }
 
 /* ---------- geser file ---------- */
@@ -1167,19 +1283,20 @@ function press(e,li,f){
   addEventListener("pointermove",mv);addEventListener("pointerup",off);addEventListener("pointercancel",off);
 }
 function lift(li,f,x,y,touch){
-  const say=h("span",{class:"mt"},"Lepas di folder atau akun"),ghost=h("div",{class:"ghost"},tile(f),h("span",{class:"txt"},h("span",{class:"nm"},f.name),say));
+  const files=S.sel.has(f.id)?[...S.sel.values()].filter(x=>acc(x.acc)?.ok):[f],n=files.length;
+  const say=h("span",{class:"mt"},"Lepas di folder atau akun"),ghost=h("div",{class:"ghost"},tile(f),h("span",{class:"txt"},h("span",{class:"nm"},n>1?n+" file":f.name),say),n>1&&h("b",{class:"num"},n));if(n>1)ghost.classList.add("stack");
   const chips=[];
   if(inFolderView()&&S.path.length>1){const up=S.path.slice(0,-1);chips.push(target(h("div",{class:"chip"},icon("folder"),h("span",{},placeOf(up))),{path:up}))}
-  for(const a of S.accounts)if(a.ok&&a.id!==f.acc)chips.push(target(h("div",{class:"chip"},avatar(a),h("span",{},a.email.split("@")[0])),{acc:a}));
+  for(const a of S.accounts)if(a.ok&&files.some(x=>x.acc!==a.id))chips.push(target(h("div",{class:"chip"},avatar(a),h("span",{},a.email.split("@")[0])),{acc:a}));
   const tray=chips.length?h("div",{class:"tray"},h("p",{},"Lepas di sini untuk memindahkan"),h("div",{},chips)):null;
   document.body.append(ghost);if(tray)document.body.append(tray);
-  document.body.classList.add("dragging");li.classList.add("lifted");
-  const can=[...document.querySelectorAll("[data-drop]")].filter(el=>destOf(f,el));can.forEach(el=>el.classList.add("can"));
+  const up1=files.map(x=>S.rows.get(x.id)||li);document.body.classList.add("dragging");up1.forEach(x=>x.classList.add("lifted"));
+  const can=[...document.querySelectorAll("[data-drop]")].filter(el=>files.some(x=>destOf(x,el)));can.forEach(el=>el.classList.add("can"));
   let over=null,alive=true;
   const at=()=>{
     ghost.style.transform="translate("+Math.max(6,Math.min(x+(touch?-40:14),innerWidth-ghost.offsetWidth-6))+"px,"+Math.max(6,y+(touch?-84:12))+"px)";
-    const el=dropEl(document.elementFromPoint(x,y)),n=el&&can.includes(el)?el:null;
-    if(n!==over){over?.classList.remove("over");over=n;n?.classList.add("over");const d=n&&destOf(f,n);say.textContent=d?(d.acc.id===f.acc?"Pindah ke "+d.label:"Ke "+d.label+", "+d.acc.email):"Lepas di folder atau akun"}
+    const el=dropEl(document.elementFromPoint(x,y)),m=el&&can.includes(el)?el:null;
+    if(m!==over){over?.classList.remove("over");over=m;m?.classList.add("over");const g=m&&files.find(x=>destOf(x,m)),d=g&&destOf(g,m);say.textContent=d?(d.acc.id===g.acc?"Pindah ke "+d.label:"Ke "+d.label+", "+d.acc.email):"Lepas di folder atau akun"}
   };
   const roll=()=>{
     if(!alive)return;
@@ -1190,10 +1307,10 @@ function lift(li,f,x,y,touch){
   const mv=e=>{x=e.clientX;y=e.clientY;at()};
   const end=ok=>{
     alive=false;drag=null;removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",no);removeEventListener("keydown",key,true);
-    ghost.remove();tray?.remove();document.body.classList.remove("dragging");li.classList.remove("lifted");can.forEach(el=>el.classList.remove("can","over"));
+    ghost.remove();tray?.remove();document.body.classList.remove("dragging");up1.forEach(x=>x.classList.remove("lifted"));can.forEach(el=>el.classList.remove("can","over"));
     const mute=e=>{e.stopPropagation();e.preventDefault()};addEventListener("click",mute,{capture:true,once:true});setTimeout(()=>removeEventListener("click",mute,true),60);
-    const d=ok&&over&&destOf(f,over);if(!d)return;
-    if(d.acc.id===f.acc)moveHere(f,d);else setTimeout(()=>askDrop(f,d),70);
+    const pairs=ok&&over?files.map(x=>({f:x,d:destOf(x,over)})).filter(x=>x.d):[];if(!pairs.length)return;
+    if(pairs.every(x=>x.d.acc.id===x.f.acc))send(pairs,"move");else setTimeout(()=>askDrop(pairs,n-pairs.length),70);
   };
   const up=()=>end(true),no=()=>end(false),key=e=>{if(e.key==="Escape"){e.preventDefault();end(false)}};
   drag=f;addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",no);addEventListener("keydown",key,true);
