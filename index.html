@@ -239,6 +239,7 @@ dialog::backdrop{background:rgba(6,12,10,.62)}
 .steps a{color:var(--link)}
 .field{display:block;margin-top:14px;font-weight:600}
 .field input,.field select{display:block;width:100%;height:48px;margin-top:6px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:var(--tile);color:var(--ink);font-weight:400;font-size:16px}
+.field textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--tile);color:var(--ink);font:400 16px/1.45 var(--text);word-break:break-all;resize:none}
 .copy{display:flex;gap:8px;margin-top:8px}
 .copy output{flex:1;min-width:0;overflow-wrap:anywhere;padding:11px 13px;border-radius:12px;background:var(--tile)}
 .plan{list-style:none;margin-top:16px;padding:0;max-height:34vh;overflow:auto;border-top:1px solid var(--line)}
@@ -1007,16 +1008,26 @@ function manage(){
     S.accounts.length?S.accounts.map(a=>h("div",{class:"acc"},avatar(a),h("span",{class:"txt"},a.email),h("button",{class:"textbtn",type:"button",onclick:()=>{forget(a);manage()}},"Putuskan"))):h("p",{},"Belum ada akun."),
     h("div",{class:"acts"},h("button",{class:"btn",type:"button",onclick:setup},"Panduan dan Client ID")));
 }
+/* Buang spasi, baris baru, huruf tak terlihat, dan tanda hubung yang diubah aplikasi chat. */
+const tidy=t=>t.normalize("NFKC").replace(/[\s\u200b-\u200f\u2060\ufeff]/g,"").replace(/[\u2010-\u2015\u2212]/g,"-");
+const cleanId=t=>/\d{6,}-[a-z0-9_]{10,}\.apps\.googleusercontent\.com/i.exec(tidy(t))?.[0]||"";
+function idProblem(t){
+  t=tidy(t);
+  if(!t)return"Tempel Client ID dulu.";
+  if(/GOCSPX-/i.test(t))return"Itu Client secret, bukan Client ID. Jangan dibagikan ke siapa pun. Salin yang berakhiran .apps.googleusercontent.com.";
+  if(/\.apps\.googleusercontent\.com/i.test(t))return"Bagian depannya belum lengkap. Client ID diawali deretan angka, lalu tanda hubung, lalu huruf dan angka. Pakai tombol salin di halaman Clients supaya tidak ada yang tertinggal.";
+  return"Client ID harus berakhiran .apps.googleusercontent.com. Pakai tombol salin di halaman Clients.";
+}
 function setup(){
   const web=location.protocol==="https:"||["localhost","127.0.0.1"].includes(location.hostname);
   let framed=true;try{framed=window.top!==window.self}catch{}
   const hosted=web&&!framed;
   const link=(t,u)=>h("a",{href:u,target:"_blank",rel:"noopener"},t);
   const err=h("p",{class:"warn",hidden:true});
-  const inp=h("input",{type:"text",value:S.clientId,placeholder:"123-abc.apps.googleusercontent.com",autocomplete:"off",spellcheck:false,autocapitalize:"off"});
+  const inp=h("textarea",{rows:3,value:S.clientId,placeholder:"123456789012-abcdef.apps.googleusercontent.com",autocomplete:"off",spellcheck:false,autocapitalize:"off"});
   const save=()=>{
-    const v=inp.value.trim();
-    if(!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(v)){err.textContent="Client ID harus berakhiran .apps.googleusercontent.com. Salin lagi dari halaman Clients.";err.hidden=false;return}
+    const v=cleanId(inp.value);
+    if(!v){err.textContent=idProblem(inp.value);err.hidden=false;err.scrollIntoView({block:"nearest"});return}
     store.set("clientId",v);if(v!==S.clientId){S.clientId=v;S.accounts=[];S.only=null;S.path=[{name:"Semua folder",ids:{}}];saveAccounts()}
     loadGsi().catch(()=>{});dlg.close();renderRoom();reload();toast("Client ID disimpan. Sekarang tekan Tambah akun.");
   };
@@ -1032,7 +1043,7 @@ function setup(){
         hosted?h("div",{class:"copy"},h("output",{},location.origin),h("button",{class:"btn",type:"button",onclick:async e=>{try{await navigator.clipboard.writeText(location.origin);e.target.textContent="Tersalin"}catch{toast("Tekan lama alamatnya untuk menyalin.")}}},"Salin"))
         :h("p",{class:"warn"},"Alamatnya muncul di sini setelah langkah 1 selesai."),
         h("label",{class:"field"},"Client ID",inp),err)),
-    h("p",{class:"quiet"},"Saat login, Google menampilkan peringatan aplikasi belum diverifikasi. Itu wajar karena aplikasinya milik kamu sendiri. Jangan tambahkan akun orang lain."),
+    h("p",{class:"quiet"},"Saat login, Google menampilkan peringatan aplikasi belum diverifikasi. Itu wajar karena aplikasinya milik kamu sendiri. Kalau mau dipakai orang lain, daftarkan hanya orang yang kamu kenal."),
     h("div",{class:"acts"},h("button",{class:"btn main",type:"button",onclick:save,disabled:!hosted},"Simpan Client ID")));
 }
 
